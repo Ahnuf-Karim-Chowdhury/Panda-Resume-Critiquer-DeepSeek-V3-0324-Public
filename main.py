@@ -3,11 +3,9 @@ import PyPDF2
 import io
 import os
 from openai import OpenAI
-from dotenv import load_dotenv
-import pathlib
 
-env_path = pathlib.Path(__file__).parent / ".env"
-load_dotenv(dotenv_path=env_path)
+OPENROUTER_API_KEY = st.secrets["API_KEY"]
+
 
 st.set_page_config(
     page_title="Panda Resume Critiquer",
@@ -17,10 +15,6 @@ st.set_page_config(
 
 st.title("📃 Panda Resume Critiquer")
 st.markdown("Upload your resume and get AI-powered feedback!")
-
-# Load OpenRouter API key
-OPENROUTER_API_KEY = os.getenv("API_KEY")
-st.write("API key loaded:", os.getenv("API_KEY"))
 
 
 uploaded_file = st.file_uploader("Upload your resume (PDF or TXT)", type=["pdf", "txt"])
